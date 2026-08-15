@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Média Anual do Aluno</title>
+    <!-- CDN CSS do Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ícones do Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light min-vh-100 d-flex align-items-center py-5">
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <!-- Card do Bootstrap -->
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    
+                    <div class="card-header bg-dark text-white text-center py-4">
+                        <h1 class="h4 mb-0 fw-bold">
+                            <i class="bi bi-journal-check text-warning me-2"></i>
+                            Média Anual do Aluno
+                        </h1>
+                    </div>
+
+                    <div class="card-body p-4" id="resultado">
+                        <!-- O conteúdo do JS será injetado aqui -->
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let nome = prompt('Nome do aluno:');
+        let n1 = Number(prompt('Nota 1:'));
+        let n2 = Number(prompt('Nota 2:'));
+        let n3 = Number(prompt('Nota 3:'));
+        let n4 = Number(prompt('Nota 4:'));
+
+        // CORREÇÃO: Parênteses em todas as notas para calcular a média correta
+        let media = (n1 + n2 + n3 + n4) / 4;
+
+        let situacao = "";
+        let classeResultado = "";
+        let icone = "";
+
+        // Regras de Avaliação
+        if (media >= 7) {
+            situacao = "Aprovado!";
+            classeResultado = "success";
+            icone = "bi-emoji-smile-fill";
+        } else if (media >= 5) { // Ajustado para incluir nota 5.0
+            situacao = "Você está de Recuperação.";
+            classeResultado = "warning";
+            icone = "bi-exclamation-triangle-fill";
+        } else {
+            situacao = "Você foi Reprovado.";
+            classeResultado = "danger";
+            icone = "bi-emoji-frown-fill";
+        }
+
+        // Inserção no HTML via DOM (substituindo document.write)
+        document.getElementById("resultado").innerHTML = `
+            <div class="text-center mb-4">
+                <span class="text-muted text-uppercase fw-semibold small">Aluno(a)</span>
+                <h2 class="h3 fw-bold text-dark text-capitalize mb-0">${nome}</h2>
+            </div>
+
+            <!-- Grid de Notas -->
+            <div class="row g-2 text-center mb-4">
+                <div class="col-3">
+                    <div class="p-2 bg-body-tertiary rounded-3 border">
+                        <span class="d-block text-muted small">N1</span>
+                        <span class="fw-bold text-secondary">${n1.toFixed(1)}</span>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="p-2 bg-body-tertiary rounded-3 border">
+                        <span class="d-block text-muted small">N2</span>
+                        <span class="fw-bold text-secondary">${n2.toFixed(1)}</span>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="p-2 bg-body-tertiary rounded-3 border">
+                        <span class="d-block text-muted small">N3</span>
+                        <span class="fw-bold text-secondary">${n3.toFixed(1)}</span>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="p-2 bg-body-tertiary rounded-3 border">
+                        <span class="d-block text-muted small">N4</span>
+                        <span class="fw-bold text-secondary">${n4.toFixed(1)}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Média Final -->
+            <div class="p-3 bg-light rounded-3 border text-center mb-4">
+                <span class="d-block text-muted small">Média Final</span>
+                <span class="display-5 fw-bold text-dark">${media.toFixed(2)}</span>
+            </div>
+
+            <!-- Alerta de Situação -->
+            <div class="alert alert-${classeResultado} d-flex align-items-center justify-content-center m-0 py-3 rounded-3" role="alert">
+                <i class="bi ${icone} fs-4 me-2"></i>
+                <span class="fs-5 fw-bold">${situacao}</span>
+            </div>
+        `;
+    </script>
+
+    <!-- CDN JS do Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
